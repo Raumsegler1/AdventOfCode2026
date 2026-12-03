@@ -36,23 +36,62 @@ continue:
     lh t1, 0(t1)
     add s4, t1, t0         # s4 = end of dict, survives calls
 
-    lb a0, -12(s4)
-    lb a1, -11(s4)
-    lb a2, -10(s4)
+    lbu a0, -12(s4)
+    lbu a1, -11(s4)
+    lbu a2, -10(s4)
     call ascii_to_int
     mv s0, a0
 
-    lb a0, -8(s4)
-    lb a1, -7(s4)
-    lb a2, -6(s4)
+    # mv a0, s0       # value to print
+    # li a7, 1         # 1 = print integer
+    # ecall
+    # li a0, ' '        # or '\n'
+    # li a7, 11        # 11 = print char
+    # ecall
+    # lbu a0, -9(s4)        # or '\n'
+    # li a7, 1        # 11 = print char
+    # ecall
+    # li a0, 10        # or '\n'
+    # li a7, 11        # 11 = print char
+    # ecall
+
+    lbu a0, -8(s4)
+    lbu a1, -7(s4)
+    lbu a2, -6(s4)
     call ascii_to_int
     mv s1, a0
 
-    lb a0, -4(s4)
-    lb a1, -3(s4)
-    lb a2, -2(s4)
+    # mv a0, s1       # value to print
+    # li a7, 1         # 1 = print integer
+    # ecall
+    # li a0, ' '        # or '\n'
+    # li a7, 11        # 11 = print char
+    # ecall
+    # lbu a0, -5(s4)        # or '\n'
+    # li a7, 1        # 11 = print char
+    # ecall
+    # li a0, 10        # or '\n'
+    # li a7, 11        # 11 = print char
+    # ecall
+
+    lbu a0, -4(s4)
+    lbu a1, -3(s4)
+    lbu a2, -2(s4)
     call ascii_to_int
     mv s2, a0
+
+    # mv a0, s2       # value to print
+    # li a7, 1         # 1 = print integer
+    # ecall
+    # li a0, ' '        # or '\n'
+    # li a7, 11        # 11 = print char
+    # ecall
+    # lbu a0, -1(s4)        # or '\n'
+    # li a7, 1        # 11 = print char
+    # ecall
+    # li a0, 10        # or '\n'
+    # li a7, 11        # 11 = print char
+    # ecall
 
     mul s3, s0, s1
     mul s3, s3, s2
@@ -67,21 +106,21 @@ continue:
 
     la s4, dict
 
-    lb a0, 0(s4)
-    lb a1, 1(s4)
-    lb a2, 2(s4)
+    lbu a0, 0(s4)
+    lbu a1, 1(s4)
+    lbu a2, 2(s4)
     call ascii_to_int
     mv s0, a0
 
-    lb a0, 4(s4)
-    lb a1, 5(s4)
-    lb a2, 6(s4)
+    lbu a0, 4(s4)
+    lbu a1, 5(s4)
+    lbu a2, 6(s4)
     call ascii_to_int
     mv s1, a0
 
-    lb a0, 8(s4)
-    lb a1, 9(s4)
-    lb a2, 10(s4)
+    lbu a0, 8(s4)
+    lbu a1, 9(s4)
+    lbu a2, 10(s4)
     call ascii_to_int
     mv s2, a0
 
